@@ -1,0 +1,22 @@
+# Render Blueprint — free tier web service for the API
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: glamra-api
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm install && npm run deploy:db && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: CLIENT_URL
+        sync: false
+      - key: DATABASE_URL
+        sync: false

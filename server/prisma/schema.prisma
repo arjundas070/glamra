@@ -1,0 +1,75 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  role      String   @default("admin")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Collection {
+  id         String    @id @default(cuid())
+  name       String
+  slug       String    @unique
+  coverImage String?
+  products   Product[]
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+}
+
+model Product {
+  id           String     @id @default(cuid())
+  name         String
+  slug         String     @unique
+  categoryId   String
+  category     Collection @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  price        Float
+  description  String
+  material     String     @default("Stainless Steel")
+  colors       Json       @default("[]")
+  images       Json       @default("[]")
+  featured     Boolean    @default(false)
+  displayOrder Int        @default(0)
+  reviews      Review[]
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+}
+
+model Review {
+  id           String   @id @default(cuid())
+  productId    String
+  product      Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  customerName String
+  rating       Int
+  review       String
+  approved     Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model WebsiteSettings {
+  id               String   @id @default(cuid())
+  businessName     String   @default("Glamra Jewellery")
+  whatsappNumber   String   @default("97400000000")
+  instagramUrl     String   @default("https://instagram.com/glamra")
+  contactEmail     String   @default("hello@glamra.com")
+  businessLocation String   @default("Doha, Qatar")
+  businessHours    String   @default("Sat - Thu: 10:00 AM - 8:00 PM")
+  logoUrl          String?
+  heroBannerUrl    String?
+  faviconUrl       String?
+  seoTitle         String   @default("Glamra Jewellery | Premium Stainless Steel Jewellery in Qatar")
+  seoDescription   String   @default("Discover premium stainless steel jewellery designed for everyday luxury. Shop rings, necklaces, bracelets, and more at Glamra Jewellery, Qatar.")
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}

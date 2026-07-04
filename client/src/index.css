@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #F9EEEE;
+  --color-primary: #B76E79;
+  --color-primary-dark: #9A5A64;
+  --color-accent-gold: #C9A227;
+  --color-text: #5A463A;
+  --color-text-light: #8A7A72;
+  --color-card: #FFFFFF;
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Poppins', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+::selection {
+  background-color: #B76E79;
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F9EEEE;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #B76E79;
+  border-radius: 4px;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.luxury-shadow {
+  box-shadow: 0 4px 24px rgba(90, 70, 58, 0.08);
+}
+
+.luxury-shadow-lg {
+  box-shadow: 0 8px 40px rgba(90, 70, 58, 0.12);
+}
+
+.gradient-primary {
+  background: linear-gradient(135deg, #B76E79 0%, #C9A227 100%);
+}
+
+.gradient-soft {
+  background: linear-gradient(180deg, #F9EEEE 0%, #FFFFFF 100%);
+}
+
+.section-block {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .section-block {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .section-block {
+    padding-top: 7rem;
+    padding-bottom: 7rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-block {
+    padding-top: 8rem;
+    padding-bottom: 8rem;
+  }
+}
+
+.footer-spacer {
+  height: 4rem;
+  background: linear-gradient(to bottom, #F9EEEE 0%, #F9EEEE 40%, #5A463A 100%);
+}
+
+@media (min-width: 768px) {
+  .footer-spacer {
+    height: 6rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .footer-spacer {
+    height: 8rem;
+  }
+}
